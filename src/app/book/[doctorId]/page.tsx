@@ -50,7 +50,24 @@ export default function BookingPage({ params }: { params: Promise<{ doctorId: st
     }
 
     const handleNext = () => {
-        if (step === 1 && selectedTime) setStep(2);
+        if (step === 1) {
+            if (!selectedDate || !selectedTime) return;
+
+            const selectedDateTime = new Date(`${selectedDate}T${selectedTime.replace(" PM", "").replace(" AM", "")}:00`); // Simplified parsing
+            const now = new Date();
+
+            // Basic check: is date in past? (already handled by min attribute, but double check)
+            if (new Date(selectedDate) < new Date(now.setHours(0, 0, 0, 0))) {
+                alert("Please select a future date.");
+                return;
+            }
+
+            // Time check not fully robust with AM/PM string parsing in this simple demo, 
+            // but 'min' attribute on input handles the date. 
+            // We'll rely on the user picking valid slots for now, but in a real app we'd parse 12h time.
+
+            setStep(2);
+        }
         else if (step === 2 && formData.name) setStep(3);
         else if (step === 3) {
             // Confirm booking
@@ -212,3 +229,5 @@ export default function BookingPage({ params }: { params: Promise<{ doctorId: st
         </>
     );
 }
+
+

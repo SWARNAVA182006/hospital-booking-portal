@@ -1,19 +1,32 @@
 :root {
   /* Brand Colors */
-  --primary-blue: #1e40af;
-  --primary-blue-hover: #1e3a8a;
+  --primary-blue: #2563eb;
+  /* Vibrant Blue */
+  --primary-blue-hover: #1d4ed8;
   --accent-green: #10b981;
+  /* Emerald 500 */
   --accent-green-hover: #059669;
-  
+
   /* Neutral Colors */
-  --background: #ffffff;
+  --background: #f8fafc;
+  /* Softer white */
   --foreground: #0f172a;
+  /* Slate 900 */
   --muted: #f1f5f9;
+  /* Slate 100 */
   --muted-foreground: #64748b;
+  /* Slate 500 */
   --border: #e2e8f0;
-  
+  /* Slate 200 */
+  --input: #e2e8f0;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+
   /* Status Colors */
+  --destructive: #ef4444;
+  /* Red 500 */
   --success: #22c55e;
+  /* Green 500 */
   --error: #ef4444;
   --warning: #f59e0b;
 

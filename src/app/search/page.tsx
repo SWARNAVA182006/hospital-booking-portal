@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { DoctorCard } from "@/components/features/DoctorCard";
@@ -10,10 +11,19 @@ import styles from "./search.module.css";
 import { Search as SearchIcon, MapPin } from "lucide-react";
 import { DOCTORS, SPECIALTIES, LOCATIONS } from "@/lib/data";
 
-export default function SearchPage() {
+function SearchContent() {
+    const searchParams = useSearchParams();
     const [searchQuery, setSearchQuery] = useState("");
     const [locationQuery, setLocationQuery] = useState("");
     const [selectedSpecialty, setSelectedSpecialty] = useState("All");
+
+    // Sync with URL params
+    useEffect(() => {
+        const specialty = searchParams.get("specialty");
+        if (specialty) {
+            setSelectedSpecialty(specialty);
+        }
+    }, [searchParams]);
 
     const filteredDoctors = useMemo(() => {
         return DOCTORS.filter((doctor) => {
@@ -54,7 +64,6 @@ export default function SearchPage() {
                                 {LOCATIONS.map(loc => <option key={loc} value={loc} />)}
                             </datalist>
                         </div>
-                        <Button size="lg">Search</Button>
                     </div>
 
                     <div className={styles.filters}>
@@ -101,5 +110,13 @@ export default function SearchPage() {
             </main>
             <Footer />
         </>
+    );
+}
+
+export default function SearchPage() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <SearchContent />
+        </Suspense>
     );
 }

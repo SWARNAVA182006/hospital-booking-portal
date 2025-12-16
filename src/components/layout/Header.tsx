@@ -35,10 +35,12 @@ export function Header() {
             <div className={styles.actions}>
                 {user ? (
                     <>
-                        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontWeight: 500 }}>
-                            <User size={20} />
+                        <Link href="/profile" style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontWeight: 500, marginRight: "1rem" }}>
+                            <div style={{ width: "32px", height: "32px", borderRadius: "50%", background: "#e0f2fe", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--primary-blue)" }}>
+                                <User size={18} />
+                            </div>
                             <span>{user.name}</span>
-                        </div>
+                        </Link>
                         <Button variant="outline" size="sm" onClick={logout}>
                             <LogOut size={16} style={{ marginRight: "0.25rem" }} />
                             Logout
